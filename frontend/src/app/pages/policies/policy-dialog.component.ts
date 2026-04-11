@@ -74,22 +74,24 @@ import { ClientService } from '../../core/services/client.service';
 export class PolicyDialogComponent implements OnInit {
   loading = false;
   clients: any[] = [];
-  form = this.fb.group({
-    cliente:     ['', Validators.required],
-    tipoSeguro:  ['', Validators.required],
-    cobertura:   ['', Validators.required],
-    prima:       [0, [Validators.required, Validators.min(0)]],
-    fechaInicio: ['', Validators.required],
-    fechaFin:    ['', Validators.required],
-    estado:      ['activa']
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private policyService: PolicyService,
     private clientService: ClientService, private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<PolicyDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      cliente:     ['', Validators.required],
+      tipoSeguro:  ['', Validators.required],
+      cobertura:   ['', Validators.required],
+      prima:       [0, [Validators.required, Validators.min(0)]],
+      fechaInicio: ['', Validators.required],
+      fechaFin:    ['', Validators.required],
+      estado:      ['activa']
+    });
+  }
 
   ngOnInit(): void {
     this.clientService.getAll().subscribe(data => this.clients = data);

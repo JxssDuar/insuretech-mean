@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,9 +17,18 @@ import { ClientDialogComponent } from './client-dialog.component';
   selector: 'app-clients',
   standalone: true,
   imports: [
-    CommonModule, ReactiveFormsModule, MatTableModule, MatButtonModule,
-    MatIconModule, MatInputModule, MatFormFieldModule, MatCardModule,
-    MatSnackBarModule, MatDialogModule, MatTooltipModule
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatCardModule,
+    MatSnackBarModule,
+    MatDialogModule,
+    MatTooltipModule
   ],
   templateUrl: './clients.component.html',
   styleUrl: './clients.component.scss'

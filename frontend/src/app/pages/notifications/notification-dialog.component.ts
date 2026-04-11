@@ -47,18 +47,20 @@ import { UserService } from '../../core/services/user.service';
 export class NotificationDialogComponent implements OnInit {
   loading = false;
   users: any[] = [];
-  form = this.fb.group({
-    mensaje: ['', Validators.required],
-    usuario: ['', Validators.required],
-    leida:   [false]
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private notifService: NotificationService,
     private userService: UserService, private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<NotificationDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      mensaje: ['', Validators.required],
+      usuario: ['', Validators.required],
+      leida:   [false]
+    });
+  }
 
   ngOnInit(): void {
     this.userService.getAll().subscribe(d => this.users = d);

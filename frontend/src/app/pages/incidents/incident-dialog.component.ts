@@ -52,19 +52,21 @@ import { PolicyService } from '../../core/services/policy.service';
 export class IncidentDialogComponent implements OnInit {
   loading = false;
   policies: any[] = [];
-  form = this.fb.group({
-    poliza:      ['', Validators.required],
-    descripcion: ['', Validators.required],
-    evidencia:   [''],
-    estado:      ['reportado']
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private incidentService: IncidentService,
     private policyService: PolicyService, private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<IncidentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      poliza:      ['', Validators.required],
+      descripcion: ['', Validators.required],
+      evidencia:   [''],
+      estado:      ['reportado']
+    });
+  }
 
   ngOnInit(): void {
     this.policyService.getAll().subscribe(d => this.policies = d);

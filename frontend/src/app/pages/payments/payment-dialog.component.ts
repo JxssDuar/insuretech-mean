@@ -56,12 +56,7 @@ export class PaymentDialogComponent implements OnInit {
   loading = false;
   clients: any[] = [];
   policies: any[] = [];
-  form = this.fb.group({
-    cliente: ['', Validators.required],
-    poliza:  ['', Validators.required],
-    monto:   [0, [Validators.required, Validators.min(0)]],
-    estado:  ['pendiente']
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private paymentService: PaymentService,
@@ -69,7 +64,14 @@ export class PaymentDialogComponent implements OnInit {
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<PaymentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      cliente: ['', Validators.required],
+      poliza:  ['', Validators.required],
+      monto:   [0, [Validators.required, Validators.min(0)]],
+      estado:  ['pendiente']
+    });
+  }
 
   ngOnInit(): void {
     this.clientService.getAll().subscribe(d => this.clients = d);

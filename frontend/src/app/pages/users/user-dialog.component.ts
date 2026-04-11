@@ -57,20 +57,22 @@ import { UserService } from '../../core/services/user.service';
 })
 export class UserDialogComponent implements OnInit {
   loading = false;
-  form = this.fb.group({
-    nombre:   ['', Validators.required],
-    email:    ['', [Validators.required, Validators.email]],
-    password: [''],
-    rol:      ['guest', Validators.required],
-    estado:   [true]
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private userService: UserService,
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<UserDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      nombre:   ['', Validators.required],
+      email:    ['', [Validators.required, Validators.email]],
+      password: [''],
+      rol:      ['guest', Validators.required],
+      estado:   [true]
+    });
+  }
 
   ngOnInit(): void {
     if (this.data) {

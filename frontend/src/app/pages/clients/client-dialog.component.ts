@@ -66,14 +66,7 @@ import { ClientService } from '../../core/services/client.service';
 })
 export class ClientDialogComponent implements OnInit {
   loading = false;
-  form = this.fb.group({
-    nombre:         ['', Validators.required],
-    identificacion: ['', Validators.required],
-    telefono:       ['', Validators.required],
-    correo:         ['', [Validators.required, Validators.email]],
-    direccion:      ['', Validators.required],
-    estado:         [true]
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder,
@@ -81,7 +74,16 @@ export class ClientDialogComponent implements OnInit {
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<ClientDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      nombre:         ['', Validators.required],
+      identificacion: ['', Validators.required],
+      telefono:       ['', Validators.required],
+      correo:         ['', [Validators.required, Validators.email]],
+      direccion:      ['', Validators.required],
+      estado:         [true]
+    });
+  }
 
   ngOnInit(): void {
     if (this.data) this.form.patchValue(this.data);

@@ -61,13 +61,7 @@ export class ClaimDialogComponent implements OnInit {
   loading = false;
   clients: any[] = [];
   policies: any[] = [];
-  form = this.fb.group({
-    cliente:     ['', Validators.required],
-    poliza:      ['', Validators.required],
-    monto:       [0, [Validators.required, Validators.min(0)]],
-    estado:      ['pendiente'],
-    descripcion: ['']
-  });
+  form: any;
 
   constructor(
     private fb: FormBuilder, private claimService: ClaimService,
@@ -75,7 +69,15 @@ export class ClaimDialogComponent implements OnInit {
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<ClaimDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) {
+    this.form = this.fb.group({
+      cliente:     ['', Validators.required],
+      poliza:      ['', Validators.required],
+      monto:       [0, [Validators.required, Validators.min(0)]],
+      estado:      ['pendiente'],
+      descripcion: ['']
+    });
+  }
 
   ngOnInit(): void {
     this.clientService.getAll().subscribe(d => this.clients = d);
