@@ -1,25 +1,47 @@
-const express = require('express');
-const mongoose = require('mongoose');
 require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = async () => { ... };
+module.exports = connectDB; // Exportas la función directamente
+const createDefaultAdmin = require('./src/utils/createAdmin');
 
 const app = express();
 
-// Middleware
+app.use(cors({
+  origin: [
+    process.env.FRONTEND_URL,
+    'http://localhost:4200'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}));
+
 app.use(express.json());
 
-// Conexión a MongoDB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB conectado'))
-  .catch(err => console.error(err));
+app.use('/api/auth',          require('./src/routes/auth.routes'));
+app.use('/api/users',         require('./src/routes/user.routes'));
+app.use('/api/clients',       require('./src/routes/client.routes'));
+app.use('/api/policies',      require('./src/routes/policy.routes'));
+app.use('/api/claims',        require('./src/routes/claim.routes'));
+app.use('/api/payments',      require('./src/routes/payment.routes'));
+app.use('/api/incidents',     require('./src/routes/incident.routes'));
+app.use('/api/clients', require('./src/routes/client.routes'));
+app.get('/', (req, res) => res.json({ message: 'InsureTech API funcionando ✅' }));
 
-// Ruta de prueba
-app.get('/', (req, res) => {
-  res.send('API funcionando');
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ message: 'Error interno del servidor', error: err.message });
 });
 
-// Puerto
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en puerto ${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+  await createDefaultAdmin();
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor corriendo en puerto ${PORT}`);
+  });
+};
+
+startServer();
