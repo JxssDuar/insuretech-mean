@@ -5,8 +5,9 @@ const mongoose = require('mongoose');
 const createDefaultAdmin = require('./src/utils/createAdmin');
 
 const connectDB = async () => {
-  const conn = await mongoose.connect(process.env.MONGO_URI);
-  console.log(`MongoDB conectado: ${conn.connection.host}`);
+  const uri = process.env.MONGODB_URI || 'mongodb+srv://ej861066_db_user:VqSAQlJxfJwe8PvX@insuretech-cluster.ckaeows.mongodb.net/insuretech?retryWrites=true&w=majority&appName=insuretech-cluster';
+  const conn = await mongoose.connect(uri);
+  console.log(`✅ MongoDB conectado: ${conn.connection.host}`);
 };
 
 const app = express();
@@ -23,13 +24,14 @@ app.use(cors({
 
 app.use(express.json());
 
-app.use('/api/auth',      require('./src/routes/auth.routes'));
-app.use('/api/users',     require('./src/routes/user.routes'));
-app.use('/api/clients',   require('./src/routes/client.routes'));
-app.use('/api/policies',  require('./src/routes/policy.routes'));
-app.use('/api/claims',    require('./src/routes/claim.routes'));
-app.use('/api/payments',  require('./src/routes/payment.routes'));
-app.use('/api/incidents', require('./src/routes/incident.routes'));
+app.use('/api/auth',          require('./src/routes/auth.routes'));
+app.use('/api/users',         require('./src/routes/user.routes'));
+app.use('/api/clients',       require('./src/routes/client.routes'));
+app.use('/api/policies',      require('./src/routes/policy.routes'));
+app.use('/api/claims',        require('./src/routes/claim.routes'));
+app.use('/api/payments',      require('./src/routes/payment.routes'));
+app.use('/api/incidents',     require('./src/routes/incident.routes'));
+app.use('/api/notifications', require('./src/routes/notification.routes'));
 
 app.get('/', (req, res) => res.json({ message: 'InsureTech API funcionando ✅' }));
 
