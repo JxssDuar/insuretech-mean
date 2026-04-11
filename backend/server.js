@@ -1,9 +1,13 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const connectDB = async () => { ... };
-module.exports = connectDB; // Exportas la función directamente
+const mongoose = require('mongoose');
 const createDefaultAdmin = require('./src/utils/createAdmin');
+
+const connectDB = async () => {
+  const conn = await mongoose.connect(process.env.MONGO_URI);
+  console.log(`MongoDB conectado: ${conn.connection.host}`);
+};
 
 const app = express();
 
@@ -19,14 +23,14 @@ app.use(cors({
 
 app.use(express.json());
 
-app.use('/api/auth',          require('./src/routes/auth.routes'));
-app.use('/api/users',         require('./src/routes/user.routes'));
-app.use('/api/clients',       require('./src/routes/client.routes'));
-app.use('/api/policies',      require('./src/routes/policy.routes'));
-app.use('/api/claims',        require('./src/routes/claim.routes'));
-app.use('/api/payments',      require('./src/routes/payment.routes'));
-app.use('/api/incidents',     require('./src/routes/incident.routes'));
-app.use('/api/clients', require('./src/routes/client.routes'));
+app.use('/api/auth',      require('./src/routes/auth.routes'));
+app.use('/api/users',     require('./src/routes/user.routes'));
+app.use('/api/clients',   require('./src/routes/client.routes'));
+app.use('/api/policies',  require('./src/routes/policy.routes'));
+app.use('/api/claims',    require('./src/routes/claim.routes'));
+app.use('/api/payments',  require('./src/routes/payment.routes'));
+app.use('/api/incidents', require('./src/routes/incident.routes'));
+
 app.get('/', (req, res) => res.json({ message: 'InsureTech API funcionando ✅' }));
 
 app.use((err, req, res, next) => {
