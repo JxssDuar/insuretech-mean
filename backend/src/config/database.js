@@ -1,8 +1,7 @@
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      family: 4 // Fuerza a usar IPv4 para evitar el error ECONNREFUSED
-    });
+    const uri = process.env.MONGODB_URI || 'mongodb+srv://ej861066_db_user:VqSAQlJxfJwe8PvX@insuretech-cluster.ckaeows.mongodb.net/insuretech?retryWrites=true&w=majority&appName=insuretech-cluster';
+    await mongoose.connect(uri);
     console.log('✅ MongoDB conectado correctamente');
   } catch (error) {
     console.error('❌ Error conectando a MongoDB:', error.message);
