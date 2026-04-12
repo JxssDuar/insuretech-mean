@@ -1,42 +1,78 @@
-<div class="login-container">
-  <mat-card class="login-card">
-    <mat-card-header>
-      <div class="login-logo">
-        <mat-icon>security</mat-icon>
-        <h1>InsureTech</h1>
-        <p>Sistema de Gestión de Seguros</p>
+<div class="login-wrapper">
+
+  <!-- Animación de fondo -->
+  <div class="circle-container">
+    <span style="--i:0;"></span><span style="--i:1;"></span>
+    <span style="--i:2;"></span><span style="--i:3;"></span>
+    <span style="--i:4;"></span><span style="--i:5;"></span>
+    <span style="--i:6;"></span><span style="--i:7;"></span>
+    <span style="--i:8;"></span><span style="--i:9;"></span>
+    <span style="--i:10;"></span><span style="--i:11;"></span>
+    <span style="--i:12;"></span><span style="--i:13;"></span>
+    <span style="--i:14;"></span><span style="--i:15;"></span>
+    <span style="--i:16;"></span><span style="--i:17;"></span>
+    <span style="--i:18;"></span><span style="--i:19;"></span>
+    <span style="--i:20;"></span><span style="--i:21;"></span>
+    <span style="--i:22;"></span><span style="--i:23;"></span>
+    <span style="--i:24;"></span><span style="--i:25;"></span>
+    <span style="--i:26;"></span><span style="--i:27;"></span>
+    <span style="--i:28;"></span><span style="--i:29;"></span>
+    <span style="--i:30;"></span><span style="--i:31;"></span>
+    <span style="--i:32;"></span><span style="--i:33;"></span>
+    <span style="--i:34;"></span><span style="--i:35;"></span>
+    <span style="--i:36;"></span><span style="--i:37;"></span>
+    <span style="--i:38;"></span><span style="--i:39;"></span>
+    <span style="--i:40;"></span><span style="--i:41;"></span>
+    <span style="--i:42;"></span><span style="--i:43;"></span>
+    <span style="--i:44;"></span><span style="--i:45;"></span>
+    <span style="--i:46;"></span><span style="--i:47;"></span>
+    <span style="--i:48;"></span><span style="--i:49;"></span>
+  </div>
+
+  <!-- Tarjeta del login -->
+  <div class="login-box">
+
+    <div class="login-logo">
+      <img src="assets/logo.png" alt="InsureTech Seguros" />
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <div class="input-box">
+        <input
+          formControlName="email"
+          type="email"
+          [value]="form.get('email')?.value || ''"
+          required />
+        <label>Correo electrónico</label>
+        @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
+          <span class="error">El correo es requerido</span>
+        }
+        @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
+          <span class="error">Ingresa un correo válido</span>
+        }
       </div>
-    </mat-card-header>
 
-    <mat-card-content>
-      <form [formGroup]="form" (ngSubmit)="login()">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Correo electrónico</mat-label>
-          <input matInput formControlName="email" type="email" placeholder="admin@insuretech.com">
-          <mat-icon matSuffix>email</mat-icon>
-          @if (form.get('email')?.hasError('required')) {
-            <mat-error>El correo es requerido</mat-error>
-          }
-          @if (form.get('email')?.hasError('email')) {
-            <mat-error>Ingresa un correo válido</mat-error>
-          }
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Contraseña</mat-label>
-          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'">
-          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
-            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-          </button>
-          @if (form.get('password')?.hasError('required')) {
-            <mat-error>La contraseña es requerida</mat-error>
-          }
-        </mat-form-field>
-
-        <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="loading">
-          @if (loading) { Iniciando sesión... } @else { Iniciar sesión }
+      <div class="input-box">
+        <input
+          formControlName="password"
+          [type]="hidePassword ? 'password' : 'text'"
+          [value]="form.get('password')?.value || ''"
+          required />
+        <label>Contraseña</label>
+        <button type="button" class="eye-btn" (click)="hidePassword = !hidePassword">
+          {{ hidePassword ? '👁️' : '🙈' }}
         </button>
-      </form>
-    </mat-card-content>
-  </mat-card>
+        @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
+          <span class="error">La contraseña es requerida</span>
+        }
+      </div>
+
+      <button class="btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+      </button>
+
+    </form>
+  </div>
+
 </div>
