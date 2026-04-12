@@ -23,6 +23,15 @@ import { PolicyDialogComponent } from './policy-dialog.component';
         <h2><mat-icon>article</mat-icon> Pólizas</h2>
         <button mat-raised-button color="primary" (click)="openForm()"><mat-icon>add</mat-icon> Nueva póliza</button>
       </div>
+
+      <div class="search-bar">
+        <mat-form-field appearance="outline">
+          <mat-label>Buscar por tipo de seguro</mat-label>
+          <input matInput [(ngModel)]="searchValue" (input)="loadPolicies()">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
       <mat-card>
         <mat-card-content>
           <table mat-table [dataSource]="policies" class="full-width">
@@ -30,18 +39,22 @@ import { PolicyDialogComponent } from './policy-dialog.component';
               <th mat-header-cell *matHeaderCellDef>Tipo</th>
               <td mat-cell *matCellDef="let p">{{ p.tipoSeguro | titlecase }}</td>
             </ng-container>
+
             <ng-container matColumnDef="cliente">
               <th mat-header-cell *matHeaderCellDef>Cliente</th>
               <td mat-cell *matCellDef="let p">{{ p.cliente?.nombre }}</td>
             </ng-container>
+
             <ng-container matColumnDef="prima">
               <th mat-header-cell *matHeaderCellDef>Prima</th>
               <td mat-cell *matCellDef="let p">\${{ p.prima | number:'1.2-2' }}</td>
             </ng-container>
+
             <ng-container matColumnDef="estado">
               <th mat-header-cell *matHeaderCellDef>Estado</th>
               <td mat-cell *matCellDef="let p"><span [class]="'badge-' + p.estado">{{ p.estado }}</span></td>
             </ng-container>
+
             <ng-container matColumnDef="acciones">
               <th mat-header-cell *matHeaderCellDef>Acciones</th>
               <td mat-cell *matCellDef="let p">
@@ -49,6 +62,7 @@ import { PolicyDialogComponent } from './policy-dialog.component';
                 <button mat-icon-button color="warn" (click)="delete(p._id)" matTooltip="Eliminar"><mat-icon>delete</mat-icon></button>
               </td>
             </ng-container>
+
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
           </table>
@@ -69,13 +83,22 @@ import { PolicyDialogComponent } from './policy-dialog.component';
 export class PoliciesComponent implements OnInit {
   policies: any[] = [];
   displayedColumns = ['tipoSeguro', 'cliente', 'prima', 'estado', 'acciones'];
+  searchValue = '';
 
   constructor(private policyService: PolicyService, private dialog: MatDialog, private snackBar: MatSnackBar) {}
+
   ngOnInit(): void { this.loadPolicies(); }
 
   loadPolicies(): void {
     this.policyService.getAll().subscribe({
-      next: (data) => this.policies = data,
+      next: (data) => {
+        this.policies = this.searchValue
+          ? data.filter(p =>
+              p.tipoSeguro?.toLowerCase().includes(this.searchValue.toLowerCase()) ||
+              p.estado?.toLowerCase().includes(this.searchValue.toLowerCase())
+            )
+          : data;
+      },
       error: () => this.snackBar.open('Error al cargar pólizas', 'Cerrar', { duration: 3000 })
     });
   }
